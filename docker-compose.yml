@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: dropzone-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dropzone
+      POSTGRES_PASSWORD: dropzone_dev_password
+      POSTGRES_DB: dropzone
+    ports:
+      - "5432:5432"
+    volumes:
+      - dropzone_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dropzone -d dropzone"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  dropzone_pgdata:
